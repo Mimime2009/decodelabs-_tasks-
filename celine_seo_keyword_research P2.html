@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Céline — SEO Basics & Keyword Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F8F5F0;
+    --ivory: #FAF8F4;
+    --black: #0D0D0D;
+    --charcoal: #1A1A1A;
+    --mid: #4A4A4A;
+    --muted: #888;
+    --border: #E2DDD7;
+    --accent: #C9A96E;
+    --accent-light: #F5EDD9;
+
+    --info-bg: #E8F4F8;
+    --info: #1A6B8A;
+    --green-bg: #EAF5E8;
+    --green: #2D7A3A;
+    --amber-bg: #FDF3E3;
+    --amber: #9B6A1A;
+    --red-bg: #FBE8E8;
+    --red: #A02020;
+    --purple-bg: #EEEDFE;
+    --purple: #534AB7;
+    --teal-bg: #E1F5EE;
+    --teal: #0F6E56;
+    --coral-bg: #FAECE7;
+    --coral: #993C1D;
+  }
+
+  @page { margin: 15mm; size: A4; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-size: 13px;
+    line-height: 1.65;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-wrapper { max-width: 900px; margin: 0 auto; }
+
+  /* PRINT BUTTON */
+  .print-bar {
+    background: var(--black);
+    padding: 12px 60px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 0.5px solid #333;
+  }
+  .print-btn {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 8px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .print-btn:hover { opacity: 0.88; }
+  @media print { .print-bar { display: none; } }
+
+  /* COVER */
+  .cover {
+    background: var(--black);
+    color: white;
+    padding: 70px 60px 55px;
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cover-badge {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 0.5px solid var(--accent);
+    padding: 6px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+  }
+  .cover-project {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Sans', sans-serif;
+    text-align: right;
+    line-height: 1.9;
+  }
+  .cover-center { padding: 40px 0 30px; }
+  .cover-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    letter-spacing: .06em;
+    line-height: 1;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: .04em;
+  }
+  .cover-line { width: 60px; height: 0.5px; background: var(--accent); margin: 24px 0; }
+  .cover-desc { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: .05em; line-height: 1.9; }
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+  }
+  .cover-meta { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: .1em; text-transform: uppercase; line-height: 1.9; }
+  .cover-meta span { color: rgba(255,255,255,0.6); }
+
+  /* BODY */
+  .body-content { padding: 50px 60px; }
+
+  .section { margin-bottom: 44px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--black);
+    letter-spacing: .02em;
+  }
+  .section-subtitle { font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+
+  /* INTRO BOX */
+  .intro-box {
+    background: var(--black);
+    color: white;
+    padding: 28px 32px;
+    margin-bottom: 44px;
+    position: relative;
+  }
+  .intro-box::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px;
+    color: var(--accent);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px; left: 20px;
+    line-height: 1;
+  }
+  .intro-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+    padding-left: 20px;
+  }
+
+  /* CONCEPT CARDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+
+  .concept-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    padding: 18px 20px;
+  }
+  .concept-label {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .concept-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .concept-desc { font-size: 12px; color: var(--mid); line-height: 1.7; }
+
+  /* INTENT TYPES */
+  .intent-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border: 0.5px solid var(--border); overflow: hidden; margin-bottom: 12px; }
+  .intent-cell {
+    padding: 16px;
+    border-right: 0.5px solid var(--border);
+    text-align: center;
+  }
+  .intent-cell:last-child { border-right: none; }
+  .intent-icon { font-size: 20px; margin-bottom: 8px; }
+  .intent-name { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--black); margin-bottom: 4px; }
+  .intent-desc { font-size: 11px; color: var(--mid); line-height: 1.5; }
+  .intent-example { font-family: 'DM Mono', monospace; font-size: 10px; background: var(--cream); padding: 3px 7px; margin-top: 6px; display: inline-block; color: var(--mid); }
+
+  /* TAGS */
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+  .tag-info { background: var(--info-bg); color: var(--info); }
+  .tag-green { background: var(--green-bg); color: var(--green); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber); }
+  .tag-red { background: var(--red-bg); color: var(--red); }
+  .tag-purple { background: var(--purple-bg); color: var(--purple); }
+  .tag-teal { background: var(--teal-bg); color: var(--teal); }
+  .tag-coral { background: var(--coral-bg); color: var(--coral); }
+  .tag-black { background: var(--charcoal); color: white; }
+
+  /* KGR BOX */
+  .kgr-box {
+    background: var(--black);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .kgr-formula {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    color: white;
+    line-height: 2.2;
+    text-align: center;
+  }
+  .kgr-formula .frac { display: inline-block; text-align: center; vertical-align: middle; }
+  .kgr-formula .num { display: block; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; font-size: 13px; color: rgba(255,255,255,0.8); }
+  .kgr-formula .den { display: block; padding-top: 2px; font-size: 13px; color: rgba(255,255,255,0.8); }
+  .kgr-formula .eq { font-size: 20px; color: var(--accent); margin: 0 10px; vertical-align: middle; }
+  .kgr-scale { display: flex; gap: 8px; }
+  .kgr-band {
+    flex: 1;
+    padding: 10px 8px;
+    text-align: center;
+    border: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .kgr-band-val { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+  .kgr-band-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* KEYWORD TABLE */
+  .kw-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .kw-table-header {
+    background: var(--black);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    font-weight: 500;
+  }
+  .kw-group { font-size: 10px; color: rgba(255,255,255,0.45); margin-left: 8px; letter-spacing: .06em; font-weight: 300; }
+  .kw-table th {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    background: var(--cream);
+    border-bottom: 0.5px solid var(--border);
+    font-weight: 500;
+    text-align: left;
+  }
+  .kw-table td {
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: middle;
+    font-size: 12px;
+    color: var(--charcoal);
+    background: white;
+  }
+  .kw-table tr:last-child td { border-bottom: none; }
+  .kw-term {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+  }
+  .kw-type { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .vol-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .vol-bar { height: 4px; background: var(--border); border-radius: 2px; flex: 1; max-width: 60px; }
+  .vol-fill { height: 100%; border-radius: 2px; background: var(--accent); }
+  .vol-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--mid); min-width: 40px; }
+  .kgr-val { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; }
+  .kgr-great { color: var(--green); }
+  .kgr-moderate { color: var(--amber); }
+  .kgr-bad { color: var(--red); }
+  .content-idea { font-size: 11px; color: var(--mid); line-height: 1.5; }
+  .priority-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  /* SEED KEYWORDS */
+  .seed-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .seed-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--cream);
+    border: 0.5px solid var(--border);
+    padding: 5px 12px;
+    color: var(--mid);
+  }
+  .seed-chip.active {
+    background: var(--black);
+    color: var(--accent);
+    border-color: var(--black);
+  }
+
+  /* ON-PAGE GUIDE */
+  .onpage-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0;
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .onpage-left {
+    background: var(--cream);
+    padding: 14px;
+    border-right: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .onpage-element { font-size: 11px; font-weight: 500; color: var(--black); letter-spacing: .04em; }
+  .onpage-weight { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .onpage-right { padding: 14px; background: white; }
+  .onpage-example {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--cream);
+    padding: 8px 12px;
+    color: var(--black);
+    margin-bottom: 6px;
+    border-left: 2px solid var(--accent);
+    line-height: 1.5;
+  }
+  .onpage-rule { font-size: 11px; color: var(--mid); }
+
+  /* SERP MOCKUP */
+  .serp-card {
+    border: 0.5px solid var(--border);
+    background: white;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  .serp-url { font-size: 11px; color: var(--green); margin-bottom: 3px; font-family: 'DM Mono', monospace; }
+  .serp-title { font-size: 16px; color: #1a0dab; font-weight: 400; margin-bottom: 4px; cursor: default; }
+  .serp-desc { font-size: 12px; color: #4d5156; line-height: 1.6; }
+  .serp-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+
+  /* SUMMARY STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+  .stat-box { background: var(--cream); border: 0.5px solid var(--border); padding: 16px; text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  /* STRATEGY NOTE */
+  .strategy-note {
+    background: var(--black);
+    color: white;
+    padding: 22px 28px;
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .strategy-note-icon { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--accent); line-height: 1; }
+  .strategy-note-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 500; }
+  .strategy-note p { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.75; }
+
+  /* FOOTER */
+  .doc-footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.35);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: rgba(255,255,255,0.5); letter-spacing: .2em; }
+
+  @media print {
+    body { background: white; }
+    .cover, .intro-box, .strategy-note, .kgr-box, .doc-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { page-break-inside: avoid; }
+    .kw-table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <button class="print-btn" onclick="window.print()">⬇ Save as PDF</button>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-top">
+      <div class="cover-badge">DecodeLabs Industrial Training — Batch 2026</div>
+      <div class="cover-project">
+        Project 2<br>
+        Digital Marketing Internship<br>
+        SEO Basics &amp; Keyword Research
+      </div>
+    </div>
+    <div class="cover-center">
+      <div class="cover-brand">CÉLINE</div>
+      <div class="cover-title">SEO &amp; Keyword Research Strategy</div>
+      <div class="cover-line"></div>
+      <div class="cover-desc">
+        Website: celine.com &nbsp;·&nbsp; Target: Luxury Fashion Search Traffic<br>
+        Deliverable: 20 Verified Keywords &nbsp;·&nbsp; Framework: KGR + Intent Mapping
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-meta">Prepared by <span>Digital Marketing Intern</span></div>
+      <div class="cover-meta" style="text-align:right">Approach <span>Inbound / Pull Strategy</span><br>Model <span>IPO — Input · Process · Output</span></div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-content">
+
+    <!-- INTRO -->
+    <div class="intro-box">
+      <div class="intro-text">
+        SEO is not about gaming an algorithm. It is about synchronizing your content with the exact words your audience already uses when they search. For Céline, that means owning the language of quiet luxury — before a competitor does.
+      </div>
+    </div>
+
+    <!-- SECTION 1: SEO FUNDAMENTALS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">SEO Fundamentals</div>
+          <div class="section-subtitle">The IPO model — how search actually works</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="concept-card" style="border-top: 3px solid var(--accent);">
+          <div class="concept-label">Input</div>
+          <div class="concept-title">User Query</div>
+          <div class="concept-desc">The demand signal. A human types a phrase into Google expressing a need, question, or desire. This is the raw data we must understand and mirror.</div>
+        </div>
+        <div class="concept-card" style="border-top: 3px solid var(--charcoal);">
+          <div class="concept-label">Process</div>
+          <div class="concept-title">Google's Algorithm</div>
+          <div class="concept-desc">Measures Relevance + Authority. The algorithm crawls pages, checks if their content matches the query's intent, and ranks by trustworthiness and quality.</div>
+        </div>
+        <div class="concept-card" style="border-top: 3px solid var(--accent);">
+          <div class="concept-label">Output</div>
+          <div class="concept-title">The SERP</div>
+          <div class="concept-desc">Search Engine Results Page. Position 1–3 captures ~75% of all clicks. The goal is to synchronize our content with the input so we control the output.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--cream);border:0.5px solid var(--border);padding:16px 20px;display:flex;align-items:center;gap:16px;">
+        <div style="font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;min-width:100px;">Strategic shift</div>
+        <div style="flex:1;display:flex;align-items:center;gap:12px;">
+          <div style="flex:1;border:0.5px solid var(--border);background:white;padding:12px;text-align:center;">
+            <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Project 1 — Social Media</div>
+            <div style="font-size:14px;font-weight:500;color:var(--black);">Push Strategy</div>
+            <div style="font-size:11px;color:var(--mid);margin-top:3px;">Outbound · Disrupt · Reach out</div>
+          </div>
+          <div style="font-size:18px;color:var(--accent);">→</div>
+          <div style="flex:1;border:0.5px solid var(--black);background:var(--black);padding:12px;text-align:center;">
+            <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Project 2 — SEO</div>
+            <div style="font-size:14px;font-weight:500;color:white;">Pull Strategy</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px;">Inbound · Attract · Capture intent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: SEARCH INTENT -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">The 4 Archetypes of Search Intent</div>
+          <div class="section-subtitle">Every keyword maps to one of four motivations</div>
+        </div>
+      </div>
+
+      <div class="intent-grid">
+        <div class="intent-cell">
+          <div class="intent-icon">📖</div>
+          <div class="intent-name">Informational</div>
+          <div class="intent-desc">Seeking knowledge. User wants to learn something.</div>
+          <div class="intent-example">"what is quiet luxury"</div>
+        </div>
+        <div class="intent-cell">
+          <div class="intent-icon">🧭</div>
+          <div class="intent-name">Navigational</div>
+          <div class="intent-desc">Looking for a specific brand or page.</div>
+          <div class="intent-example">"Céline official site"</div>
+        </div>
+        <div class="intent-cell">
+          <div class="intent-icon">⚖️</div>
+          <div class="intent-name">Commercial</div>
+          <div class="intent-desc">Comparing options before deciding.</div>
+          <div class="intent-example">"best luxury tote bag 2026"</div>
+        </div>
+        <div class="intent-cell" style="background:#0D0D0D;">
+          <div class="intent-icon">💳</div>
+          <div class="intent-name" style="color:var(--accent);">Transactional</div>
+          <div class="intent-desc" style="color:rgba(255,255,255,0.5);">Ready to act. Highest conversion potential.</div>
+          <div class="intent-example" style="background:rgba(255,255,255,0.08);color:var(--accent);">"buy Céline bag online"</div>
+        </div>
+      </div>
+
+      <div style="background:var(--cream);border:0.5px solid var(--border);padding:14px 18px;font-size:12px;color:var(--mid);line-height:1.7;">
+        <strong style="color:var(--black);">Why intent matters more than volume:</strong> A keyword with 500 monthly searches and transactional intent is worth more than one with 50,000 searches and informational intent. We are not building traffic — we are capturing demand at the moment of decision.
+      </div>
+    </div>
+
+    <!-- SECTION 3: KEYWORD RESEARCH METHODOLOGY -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">Research Methodology</div>
+          <div class="section-subtitle">5-step execution workflow — brainstorm to categorize</div>
+        </div>
+      </div>
+
+      <!-- Seed Keywords -->
+      <div style="margin-bottom:16px;">
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500;">Step 1 — Seed keywords (brainstorm)</div>
+        <div class="seed-row">
+          <span class="seed-chip active">Céline</span>
+          <span class="seed-chip active">luxury handbag</span>
+          <span class="seed-chip active">quiet luxury fashion</span>
+          <span class="seed-chip active">investment bag</span>
+          <span class="seed-chip">designer tote</span>
+          <span class="seed-chip">Céline Triomphe</span>
+          <span class="seed-chip">minimalist fashion brand</span>
+          <span class="seed-chip">luxury leather goods</span>
+          <span class="seed-chip">Hedi Slimane</span>
+          <span class="seed-chip">French fashion house</span>
+        </div>
+        <div style="font-size:11px;color:var(--mid);">Highlighted seeds were expanded using Google Autocomplete (Alphabet Soup method) and Ubersuggest to generate the final keyword list.</div>
+      </div>
+
+      <!-- Workflow Steps -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:0.5px solid var(--border);overflow:hidden;margin-bottom:16px;">
+        <div style="padding:14px;border-right:0.5px solid var(--border);background:white;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--accent);margin-bottom:6px;">1</div>
+          <div style="font-size:11px;font-weight:500;color:var(--black);margin-bottom:3px;">Brainstorm</div>
+          <div style="font-size:10px;color:var(--mid);">Seed keywords from brand knowledge</div>
+        </div>
+        <div style="padding:14px;border-right:0.5px solid var(--border);background:white;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--accent);margin-bottom:6px;">2</div>
+          <div style="font-size:11px;font-weight:500;color:var(--black);margin-bottom:3px;">Expand</div>
+          <div style="font-size:10px;color:var(--mid);">Autocomplete &amp; long-tail variations</div>
+        </div>
+        <div style="padding:14px;border-right:0.5px solid var(--border);background:white;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--accent);margin-bottom:6px;">3</div>
+          <div style="font-size:11px;font-weight:500;color:var(--black);margin-bottom:3px;">Validate</div>
+          <div style="font-size:10px;color:var(--mid);">Check monthly search volume</div>
+        </div>
+        <div style="padding:14px;border-right:0.5px solid var(--border);background:white;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--accent);margin-bottom:6px;">4</div>
+          <div style="font-size:11px;font-weight:500;color:var(--black);margin-bottom:3px;">Calculate</div>
+          <div style="font-size:10px;color:var(--mid);">KGR score (target &lt; 0.25)</div>
+        </div>
+        <div style="padding:14px;background:var(--black);text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--accent);margin-bottom:6px;">5</div>
+          <div style="font-size:11px;font-weight:500;color:white;margin-bottom:3px;">Categorize</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);">Assign intent &amp; prioritize</div>
+        </div>
+      </div>
+
+      <!-- KGR Formula -->
+      <div class="kgr-box">
+        <div>
+          <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:500;">KGR — Keyword Golden Ratio</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:14px;">The KGR tells us how competitive a keyword actually is. A low score means Google hasn't fully indexed strong content for this term — a gap we can exploit to rank fast.</div>
+          <div style="text-align:center;padding:12px;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);">
+            <span style="font-family:'DM Mono',monospace;font-size:18px;color:var(--accent);font-weight:500;">KGR</span>
+            <span style="font-size:20px;color:rgba(255,255,255,0.4);margin:0 10px;">=</span>
+            <span style="display:inline-block;text-align:center;vertical-align:middle;">
+              <span style="display:block;font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.8);border-bottom:1.5px solid var(--accent);padding-bottom:4px;">allintitle results</span>
+              <span style="display:block;font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.8);padding-top:4px;">monthly search volume</span>
+            </span>
+          </div>
+        </div>
+        <div class="kgr-scale">
+          <div class="kgr-band" style="background:rgba(45,122,58,0.15);border-color:rgba(45,122,58,0.3);">
+            <div class="kgr-band-val" style="color:#6BCF7F;">&lt; 0.25</div>
+            <div class="kgr-band-label" style="color:rgba(255,255,255,0.5);">Great</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:4px;">Rank in days</div>
+          </div>
+          <div class="kgr-band" style="background:rgba(155,106,26,0.15);border-color:rgba(155,106,26,0.3);">
+            <div class="kgr-band-val" style="color:#E8B84B;">0.25–1.0</div>
+            <div class="kgr-band-label" style="color:rgba(255,255,255,0.5);">Moderate</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:4px;">Rank in weeks</div>
+          </div>
+          <div class="kgr-band" style="background:rgba(160,32,32,0.15);border-color:rgba(160,32,32,0.3);">
+            <div class="kgr-band-val" style="color:#F28B8B;">&gt; 1.0</div>
+            <div class="kgr-band-label" style="color:rgba(255,255,255,0.5);">Avoid</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:4px;">Too competitive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: 20 VERIFIED KEYWORDS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">20 Verified Keywords</div>
+          <div class="section-subtitle">Mapped by intent, volume, and KGR score</div>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">20</div>
+          <div class="stat-label">Total Keywords</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">9</div>
+          <div class="stat-label">KGR &lt; 0.25 (Great)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Transactional</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Long-tail (&gt;4 words)</div>
+        </div>
+      </div>
+
+      <!-- GROUP A: Transactional -->
+      <table class="kw-table">
+        <tr><td colspan="6" class="kw-table-header">Group A — Transactional <span class="kw-group">/ High conversion · Ready to buy</span></td></tr>
+        <tr>
+          <th style="width:200px;">Keyword</th>
+          <th style="width:70px;">Intent</th>
+          <th style="width:90px;">Est. Volume</th>
+          <th style="width:80px;">Allintitle</th>
+          <th style="width:70px;">KGR</th>
+          <th>Content Suggestion</th>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">buy Céline bag online</div>
+            <div class="kw-type">Long-tail · 4 words</div>
+          </td>
+          <td><span class="tag tag-black">Transactional</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:55%"></div></div>
+              <span class="vol-num">1,900</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">420</span></td>
+          <td><span class="kgr-val kgr-great">0.22 ✓</span></td>
+          <td class="content-idea">Product landing page: "Shop Céline Bags — Free Shipping" with structured data</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline Triomphe bag price</div>
+            <div class="kw-type">Long-tail · 4 words</div>
+          </td>
+          <td><span class="tag tag-black">Transactional</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:40%"></div></div>
+              <span class="vol-num">1,300</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">290</span></td>
+          <td><span class="kgr-val kgr-great">0.22 ✓</span></td>
+          <td class="content-idea">Dedicated Triomphe collection page with price transparency and size guide</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline leather tote buy</div>
+            <div class="kw-type">Long-tail · 3 words</div>
+          </td>
+          <td><span class="tag tag-black">Transactional</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:28%"></div></div>
+              <span class="vol-num">880</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">200</span></td>
+          <td><span class="kgr-val kgr-great">0.23 ✓</span></td>
+          <td class="content-idea">Tote category page with material filter, color options, and CTA "Discover the Tote Edit"</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline SS26 new arrivals</div>
+            <div class="kw-type">Long-tail · 4 words</div>
+          </td>
+          <td><span class="tag tag-black">Transactional</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:20%"></div></div>
+              <span class="vol-num">590</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">95</span></td>
+          <td><span class="kgr-val kgr-great">0.16 ✓</span></td>
+          <td class="content-idea">Seasonal new-arrivals landing page updated each drop — strong internal linking target</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline sunglasses shop</div>
+            <div class="kw-type">Mid-tail · 3 words</div>
+          </td>
+          <td><span class="tag tag-black">Transactional</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:32%"></div></div>
+              <span class="vol-num">1,000</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">310</span></td>
+          <td><span class="kgr-val kgr-moderate">0.31 ~</span></td>
+          <td class="content-idea">Eyewear category page: lifestyle imagery, face-shape guide, link to accessories edit</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">luxury leather wallet women</div>
+            <div class="kw-type">Long-tail · 4 words</div>
+          </td>
+          <td><span class="tag tag-black">Transactional</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:38%"></div></div>
+              <span class="vol-num">1,200</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">270</span></td>
+          <td><span class="kgr-val kgr-great">0.23 ✓</span></td>
+          <td class="content-idea">Small leather goods page — wallets &amp; card holders targeted at gifting searches</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline outlet online</div>
+            <div class="kw-type">Mid-tail · 3 words</div>
+          </td>
+          <td><span class="tag tag-black">Transactional</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:45%"></div></div>
+              <span class="vol-num">1,500</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">680</span></td>
+          <td><span class="kgr-val kgr-moderate">0.45 ~</span></td>
+          <td class="content-idea">FAQ/Blog: "Does Céline have an outlet?" — captures high-intent demand and redirects to official boutiques</td>
+        </tr>
+      </table>
+
+      <!-- GROUP B: Commercial -->
+      <table class="kw-table">
+        <tr><td colspan="6" class="kw-table-header">Group B — Commercial Investigation <span class="kw-group">/ Comparing · Pre-purchase research</span></td></tr>
+        <tr>
+          <th style="width:200px;">Keyword</th>
+          <th style="width:70px;">Intent</th>
+          <th style="width:90px;">Est. Volume</th>
+          <th style="width:80px;">Allintitle</th>
+          <th style="width:70px;">KGR</th>
+          <th>Content Suggestion</th>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">best luxury handbag brands 2026</div>
+            <div class="kw-type">Long-tail · 5 words</div>
+          </td>
+          <td><span class="tag tag-amber">Commercial</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:65%"></div></div>
+              <span class="vol-num">2,400</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">520</span></td>
+          <td><span class="kgr-val kgr-great">0.22 ✓</span></td>
+          <td class="content-idea">Editorial blog post: "The 7 most iconic luxury handbag brands in 2026" — Céline featured prominently</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline vs Bottega Veneta</div>
+            <div class="kw-type">Comparison · 4 words</div>
+          </td>
+          <td><span class="tag tag-amber">Commercial</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:18%"></div></div>
+              <span class="vol-num">480</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">65</span></td>
+          <td><span class="kgr-val kgr-great">0.14 ✓</span></td>
+          <td class="content-idea">Comparison article: craftsmanship, pricing, and identity — written to favour Céline's strengths</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">quiet luxury fashion brands</div>
+            <div class="kw-type">Trend term · 4 words</div>
+          </td>
+          <td><span class="tag tag-amber">Commercial</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:70%"></div></div>
+              <span class="vol-num">2,900</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">740</span></td>
+          <td><span class="kgr-val kgr-moderate">0.26 ~</span></td>
+          <td class="content-idea">Blog: "What is quiet luxury? The 5 brands that define it" — Céline positioned as the definitive answer</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">is Céline worth the price</div>
+            <div class="kw-type">Long-tail · 5 words</div>
+          </td>
+          <td><span class="tag tag-amber">Commercial</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:14%"></div></div>
+              <span class="vol-num">390</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">48</span></td>
+          <td><span class="kgr-val kgr-great">0.12 ✓</span></td>
+          <td class="content-idea">Long-form article: cost-per-wear analysis, resale value, craftsmanship proof — authentic trust-building content</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">investment handbag that holds value</div>
+            <div class="kw-type">Long-tail · 5 words</div>
+          </td>
+          <td><span class="tag tag-amber">Commercial</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:22%"></div></div>
+              <span class="vol-num">720</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">185</span></td>
+          <td><span class="kgr-val kgr-moderate">0.26 ~</span></td>
+          <td class="content-idea">Blog: "5 bags that hold their value in 2026" — educational pull content, Triomphe included</td>
+        </tr>
+      </table>
+
+      <!-- GROUP C: Informational -->
+      <table class="kw-table">
+        <tr><td colspan="6" class="kw-table-header">Group C — Informational <span class="kw-group">/ Awareness stage · Top of funnel</span></td></tr>
+        <tr>
+          <th style="width:200px;">Keyword</th>
+          <th style="width:70px;">Intent</th>
+          <th style="width:90px;">Est. Volume</th>
+          <th style="width:80px;">Allintitle</th>
+          <th style="width:70px;">KGR</th>
+          <th>Content Suggestion</th>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">what is quiet luxury style</div>
+            <div class="kw-type">Long-tail · 5 words</div>
+          </td>
+          <td><span class="tag tag-info">Informational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:55%"></div></div>
+              <span class="vol-num">1,800</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">380</span></td>
+          <td><span class="kgr-val kgr-great">0.21 ✓</span></td>
+          <td class="content-idea">Pillar blog post: define the movement, name key pieces, include internal links to product pages</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">how to spot fake Céline bag</div>
+            <div class="kw-type">Long-tail · 6 words</div>
+          </td>
+          <td><span class="tag tag-info">Informational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:24%"></div></div>
+              <span class="vol-num">720</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">90</span></td>
+          <td><span class="kgr-val kgr-great">0.13 ✓</span></td>
+          <td class="content-idea">Authentication guide — high trust-signal content, proves brand authority, attracts warm audience</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline brand history</div>
+            <div class="kw-type">Brand term · 3 words</div>
+          </td>
+          <td><span class="tag tag-info">Informational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:30%"></div></div>
+              <span class="vol-num">980</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">310</span></td>
+          <td><span class="kgr-val kgr-moderate">0.32 ~</span></td>
+          <td class="content-idea">About/Heritage page: rich storytelling from 1945 to Hedi Slimane — builds E-E-A-T authority</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">how to care for leather handbag</div>
+            <div class="kw-type">Long-tail · 6 words</div>
+          </td>
+          <td><span class="tag tag-info">Informational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:48%"></div></div>
+              <span class="vol-num">1,600</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">285</span></td>
+          <td><span class="kgr-val kgr-great">0.18 ✓</span></td>
+          <td class="content-idea">Care guide blog post — evergreen content that attracts existing customers and builds loyalty</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">minimalist wardrobe essentials women</div>
+            <div class="kw-type">Lifestyle · 4 words</div>
+          </td>
+          <td><span class="tag tag-info">Informational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:72%"></div></div>
+              <span class="vol-num">3,200</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">920</span></td>
+          <td><span class="kgr-val kgr-moderate">0.29 ~</span></td>
+          <td class="content-idea">Editorial guide: "Building a minimalist wardrobe in 2026" — positions Céline as the lifestyle authority</td>
+        </tr>
+      </table>
+
+      <!-- GROUP D: Navigational -->
+      <table class="kw-table">
+        <tr><td colspan="6" class="kw-table-header">Group D — Navigational <span class="kw-group">/ Brand awareness · Existing audience</span></td></tr>
+        <tr>
+          <th style="width:200px;">Keyword</th>
+          <th style="width:70px;">Intent</th>
+          <th style="width:90px;">Est. Volume</th>
+          <th style="width:80px;">Allintitle</th>
+          <th style="width:70px;">KGR</th>
+          <th>Content Suggestion</th>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline official website</div>
+            <div class="kw-type">Brand nav · 3 words</div>
+          </td>
+          <td><span class="tag tag-teal">Navigational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:85%"></div></div>
+              <span class="vol-num">8,100</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">4,200</span></td>
+          <td><span class="kgr-val kgr-bad">0.52 —</span></td>
+          <td class="content-idea">Homepage meta title &amp; structured data — already should rank #1, monitor for SERP ownership</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline boutique near me</div>
+            <div class="kw-type">Local nav · 4 words</div>
+          </td>
+          <td><span class="tag tag-teal">Navigational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:35%"></div></div>
+              <span class="vol-num">1,100</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">220</span></td>
+          <td><span class="kgr-val kgr-great">0.20 ✓</span></td>
+          <td class="content-idea">Store locator page with structured data (LocalBusiness schema) — captures local search traffic</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="kw-term">Céline size guide bags</div>
+            <div class="kw-type">Support nav · 4 words</div>
+          </td>
+          <td><span class="tag tag-teal">Navigational</span></td>
+          <td>
+            <div class="vol-bar-wrap">
+              <div class="vol-bar"><div class="vol-fill" style="width:12%"></div></div>
+              <span class="vol-num">320</span>
+            </div>
+          </td>
+          <td><span style="font-family:'DM Mono',monospace;font-size:11px;">42</span></td>
+          <td><span class="kgr-val kgr-great">0.13 ✓</span></td>
+          <td class="content-idea">Size &amp; dimensions guide page for each bag style — reduces purchase hesitation, reduces returns</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- SECTION 5: ON-PAGE PLACEMENT -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <div>
+          <div class="section-title">On-Page Keyword Placement</div>
+          <div class="section-subtitle">Where to place keywords for maximum Google weight</div>
+        </div>
+      </div>
+
+      <!-- SERP Mockup -->
+      <div style="margin-bottom:20px;">
+        <div class="serp-label">Sample SERP result — "buy Céline bag online"</div>
+        <div class="serp-card">
+          <div class="serp-url">celine.com › bags › shop</div>
+          <div class="serp-title">Buy Céline Bags Online — Official Store | Free Shipping</div>
+          <div class="serp-desc">Shop the complete Céline bag collection including the iconic Triomphe, 16, and Cabas. Discover luxury leather handbags crafted in France. Official boutique with free express shipping.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;">
+          <div style="background:var(--accent-light);border:0.5px solid #E0C88A;padding:8px 10px;font-size:11px;color:var(--amber);text-align:center;">
+            <div style="font-weight:500;margin-bottom:2px;">Title Tag</div>
+            <div style="color:var(--mid);">Keyword in first 60 chars</div>
+          </div>
+          <div style="background:var(--green-bg);border:0.5px solid #A8D4AE;padding:8px 10px;font-size:11px;color:var(--green);text-align:center;">
+            <div style="font-weight:500;margin-bottom:2px;">URL Slug</div>
+            <div style="color:var(--mid);">Short, keyword-rich path</div>
+          </div>
+          <div style="background:var(--info-bg);border:0.5px solid #A8D0DE;padding:8px 10px;font-size:11px;color:var(--info);text-align:center;">
+            <div style="font-weight:500;margin-bottom:2px;">Meta Description</div>
+            <div style="color:var(--mid);">Keyword + CTA, 155 chars</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onpage-row">
+        <div class="onpage-left"><div class="onpage-element">Title Tag</div><div class="onpage-weight">Highest weight</div></div>
+        <div class="onpage-right">
+          <div class="onpage-example">Buy Céline Bags Online — Official Store | Triomphe Collection</div>
+          <div class="onpage-rule">Primary keyword in first 60 characters. Use "|" to separate brand. Never keyword-stuff — one focus keyword per page.</div>
+        </div>
+      </div>
+      <div class="onpage-row">
+        <div class="onpage-left"><div class="onpage-element">H1 Heading</div><div class="onpage-weight">High weight</div></div>
+        <div class="onpage-right">
+          <div class="onpage-example">Shop the Céline Bag Collection</div>
+          <div class="onpage-rule">One H1 per page only. Must contain the primary keyword naturally. No keyword repetition from title tag.</div>
+        </div>
+      </div>
+      <div class="onpage-row">
+        <div class="onpage-left"><div class="onpage-element">URL Slug</div><div class="onpage-weight">Medium weight</div></div>
+        <div class="onpage-right">
+          <div class="onpage-example">celine.com/bags/buy-celine-bag</div>
+          <div class="onpage-rule">Lowercase, hyphens only, no stop words ("the", "a", "for"). Keyword should appear in the slug.</div>
+        </div>
+      </div>
+      <div class="onpage-row">
+        <div class="onpage-left"><div class="onpage-element">First 100 Words</div><div class="onpage-weight">Medium weight</div></div>
+        <div class="onpage-right">
+          <div class="onpage-example">Discover the Céline bag collection — luxury leather handbags crafted with exceptional care...</div>
+          <div class="onpage-rule">Primary keyword must appear naturally in the opening paragraph. This signals topical relevance immediately.</div>
+        </div>
+      </div>
+      <div class="onpage-row">
+        <div class="onpage-left"><div class="onpage-element">Alt Text</div><div class="onpage-weight">Supporting</div></div>
+        <div class="onpage-right">
+          <div class="onpage-example">alt="Céline Triomphe medium bag in black leather"</div>
+          <div class="onpage-rule">Every image needs descriptive alt text. Include keyword where natural. Also improves Google Image Search visibility.</div>
+        </div>
+      </div>
+
+      <div class="strategy-note">
+        <div class="strategy-note-icon">✦</div>
+        <div>
+          <div class="strategy-note-label">The David vs. Goliath Principle</div>
+          <p>Céline does not compete with Internshala-scale traffic. Céline wins by targeting the <em>gaps</em> — specific, long-tail terms with low competition and high purchase intent. One page ranking for "is Céline worth the price" (KGR 0.12) converts better than ten pages fighting for "luxury bags" (KGR &gt;5.0). Specificity is power: 91% of all web searches are long-tail. That is where we build the highway.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body-content -->
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <div class="footer-brand">CÉLINE</div>
+    <div>Project 2 · SEO Basics &amp; Keyword Research · DecodeLabs Batch 2026</div>
+    <div>Digital Marketing Internship</div>
+  </div>
+
+</div><!-- /page-wrapper -->
+</body>
+</html>
